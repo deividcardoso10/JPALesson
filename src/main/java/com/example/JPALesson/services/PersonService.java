@@ -1,5 +1,6 @@
 package com.example.JPALesson.services;
 
+import com.example.JPALesson.dto.PersonDTO;
 import com.example.JPALesson.dto.PersonDepartmentDTO;
 import com.example.JPALesson.entities.Department;
 import com.example.JPALesson.entities.Person;
@@ -17,6 +18,7 @@ public class PersonService {
 
     @Autowired
     private DepartmentRepository departmentRepository;
+
     @Transactional
     public PersonDepartmentDTO insert(PersonDepartmentDTO dto) {
 
@@ -33,4 +35,23 @@ public class PersonService {
 
         return new PersonDepartmentDTO(entity);
     }
+
+    @Transactional
+    public PersonDTO insert(PersonDTO dto) {
+
+        Person entity = new Person();
+        entity.setName(dto.getName());
+        entity.setSalary(dto.getSalary());
+
+        Department dept = departmentRepository.getReferenceById(dto.getDepartmentId());
+        //Department dept = new Department();
+        //dept.setId(dto.getDepartmentId());
+        entity.setDepartment(dept);
+
+        entity = personRepository.save(entity);
+
+        return new PersonDTO(entity);
+    }
+
+
 }
